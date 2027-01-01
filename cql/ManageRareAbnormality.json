@@ -10817,62 +10817,61 @@
                            "operand" : [ {
                               "type" : "And",
                               "operand" : [ {
-                                 "type" : "GreaterOrEqual",
+                                 "type" : "And",
                                  "operand" : [ {
-                                    "precision" : "Year",
-                                    "type" : "CalculateAge",
-                                    "operand" : {
-                                       "path" : "birthDate.value",
-                                       "type" : "Property",
-                                       "source" : {
-                                          "name" : "Patient",
-                                          "type" : "ExpressionRef"
+                                    "type" : "GreaterOrEqual",
+                                    "operand" : [ {
+                                       "precision" : "Year",
+                                       "type" : "CalculateAge",
+                                       "operand" : {
+                                          "path" : "birthDate.value",
+                                          "type" : "Property",
+                                          "source" : {
+                                             "name" : "Patient",
+                                             "type" : "ExpressionRef"
+                                          }
                                        }
-                                    }
+                                    }, {
+                                       "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+                                       "value" : "25",
+                                       "type" : "Literal"
+                                    } ]
                                  }, {
-                                    "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
-                                    "value" : "25",
-                                    "type" : "Literal"
+                                    "type" : "LessOrEqual",
+                                    "operand" : [ {
+                                       "precision" : "Year",
+                                       "type" : "CalculateAge",
+                                       "operand" : {
+                                          "path" : "birthDate.value",
+                                          "type" : "Property",
+                                          "source" : {
+                                             "name" : "Patient",
+                                             "type" : "ExpressionRef"
+                                          }
+                                       }
+                                    }, {
+                                       "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
+                                       "value" : "50",
+                                       "type" : "Literal"
+                                    } ]
                                  } ]
                               }, {
-                                 "type" : "LessOrEqual",
-                                 "operand" : [ {
-                                    "precision" : "Year",
-                                    "type" : "CalculateAge",
+                                 "type" : "Not",
+                                 "operand" : {
+                                    "type" : "IsNull",
                                     "operand" : {
-                                       "path" : "birthDate.value",
-                                       "type" : "Property",
-                                       "source" : {
-                                          "name" : "Patient",
-                                          "type" : "ExpressionRef"
-                                       }
+                                       "name" : "InitialCervicalHistologyInterpretedAsUnspecifiedHsilOrCin2InLast18Months",
+                                       "type" : "ExpressionRef"
                                     }
-                                 }, {
-                                    "valueType" : "{urn:hl7-org:elm-types:r1}Integer",
-                                    "value" : "50",
-                                    "type" : "Literal"
-                                 } ]
+                                 }
                               } ]
                            }, {
-                              "type" : "Not",
-                              "operand" : {
-                                 "type" : "IsNull",
-                                 "operand" : {
-                                    "name" : "InitialCervicalHistologyInterpretedAsUnspecifiedHsilOrCin2InLast18Months",
-                                    "type" : "ExpressionRef"
-                                 }
-                              }
+                              "name" : "MostRecentNegativeHsilSurveillanceResultWithin18Months",
+                              "type" : "ExpressionRef"
                            } ]
                         }, {
-                           "type" : "Query",
-                           "source" : [ {
-                              "alias" : "SecondMostRecentNegativeHsilSurveillanceResultWithin18Months",
-                              "expression" : {
-                                 "name" : "MostRecentNegativeHsilSurveillanceResultWithin18Months",
-                                 "type" : "ExpressionRef"
-                              }
-                           } ],
-                           "relationship" : [ ]
+                           "name" : "SecondMostRecentNegativeHsilSurveillanceResultWithin18Months",
+                           "type" : "ExpressionRef"
                         } ]
                      }, {
                         "type" : "SameOrAfter",
